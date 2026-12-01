@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia de Uso — RCS Festa Flow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #efece6;
+        --card: #ffffff;
+        --card-2: #f7f5f0;
+        --noir: #161413;
+        --text: #161413;
+        --muted: #6e6a64;
+        --accent: #d94e28;
+        --line: rgba(22, 20, 19, 0.09);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Urbanist", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .shell { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        background: var(--noir); color: #fff; padding: 14px 20px; border-radius: 18px;
+      }
+      .btn {
+        background: var(--accent); color: #fff; text-decoration: none;
+        padding: 9px 16px; border-radius: 12px; font-weight: 700; font-size: 13px;
+      }
+      .card {
+        margin-top: 20px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 22px; padding: 24px;
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+      .step { background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+      .mono { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--accent); font-weight: 700; }
+      h1, h2, h3 { margin-top: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div><strong>RCS Festa Flow</strong> · Guia Operacional</div>
+        <a href="/#/visao-geral" class="btn">Abrir RCS Festa Flow →</a>
+      </header>
+
+      <section class="card">
+        <span class="mono">MANUAL OPERACIONAL · PT-BR</span>
+        <h1>Do primeiro orçamento ao PIX confirmado no WhatsApp.</h1>
+        <p style="color: var(--muted)">
+          Guia passo a passo do <strong>RCS Festa Flow</strong>: agenda Gantt por salão, orçamentos por convidado,
+          cobranças PIX Mercado Pago (CPF módulo 11), disparos Anti-Ban (7 camadas / 13 parâmetros), SMTP HTML e Agente IA OpenAI (5 nós).
+        </p>
+        <div class="grid">
+          <div class="step"><span class="mono">01 · WORKSPACE</span><h3>Demo ou 100% Limpo</h3><p>Explore a Villa Lumière Eventos ou zere tudo pelo menu do avatar FF.</p></div>
+          <div class="step"><span class="mono">02 · ORÇAMENTOS</span><h3>Cálculo Automático</h3><p>Multiplica itens por convidado, soma fixos e gera sinal + parcelas.</p></div>
+          <div class="step"><span class="mono">03 · PIX + QR</span><h3>Mercado Pago</h3><p>Validação CPF módulo 11, QR Code e baixa automática via webhook.</p></div>
+          <div class="step"><span class="mono">04 · IA + ANTI-BAN</span><h3>Evolution + OpenAI</h3><p>Fluxo de 5 nós com Simulador ao Vivo e proteção Anti-Ban nativa.</p></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

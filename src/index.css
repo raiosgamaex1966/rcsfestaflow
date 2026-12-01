@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root,
+[data-accent="tangerina"] {
+  --accent: #d94e28;
+  --accent-hover: #c2411e;
+  --accent-soft: rgba(217, 78, 40, 0.12);
+}
+
+[data-accent="esmeralda"] {
+  --accent: #0f766e;
+  --accent-hover: #0d625b;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+}
+
+[data-accent="violeta"] {
+  --accent: #5b3fd9;
+  --accent-hover: #4b31c2;
+  --accent-soft: rgba(91, 63, 217, 0.12);
+}
+
+[data-accent="ambar"] {
+  --accent: #b45309;
+  --accent-hover: #964406;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+}
+
+:root {
+  --bg: #efece6;
+  --card: #ffffff;
+  --card-2: #f7f5f0;
+  --noir: #161413;
+  --noir-2: #221f1d;
+  --text: #161413;
+  --muted: #6e6a64;
+  --line: rgba(22, 20, 19, 0.09);
+  --line-2: rgba(22, 20, 19, 0.16);
+  --good: #188c67;
+  --warn: #d48918;
+  --bad: #dc2626;
+  --shadow-card: 0 1px 2px rgba(22, 20, 19, 0.04), 0 12px 28px -16px rgba(22, 20, 19, 0.12);
+}
+
+.dark {
+  --bg: #11100f;
+  --card: #1c1a18;
+  --card-2: #242220;
+  --noir: #0e0d0c;
+  --noir-2: #181615;
+  --text: #f4f1ec;
+  --muted: #9c968e;
+  --line: rgba(244, 241, 236, 0.09);
+  --line-2: rgba(244, 241, 236, 0.16);
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Urbanist", "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-noir {
+  background: var(--noir);
+  color: #f4f1ec;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.bar-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(255, 255, 255, 0.92) 4px,
+    rgba(255, 255, 255, 0.32) 4px,
+    rgba(255, 255, 255, 0.32) 8px
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
