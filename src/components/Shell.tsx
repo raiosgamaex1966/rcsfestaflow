@@ -22,6 +22,7 @@ import {
   PartyPopper,
   Trash2,
   RefreshCw,
+  Menu,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { AccentPalette, NavRoute, ThemeMode } from '../types';
@@ -94,6 +95,7 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   } = useApp();
 
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [profileOpen, setProfileOpen] = useState(false);
@@ -123,6 +125,7 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         setSearchOpen(false);
         setProfileOpen(false);
         setCleanModalOpen(false);
+        setMobileMenuOpen(false);
       } else if (
         e.key === '[' &&
         !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName ?? '')
@@ -154,10 +157,10 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   const meta = ROUTE_META[route];
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
-      {/* Sidebar Escura Retrátil */}
+    <div className="min-h-screen flex bg-[var(--bg)] text-[var(--text)] transition-colors duration-200 overflow-x-hidden">
+      {/* Sidebar Escura Retrátil (Desktop) */}
       <aside
-        className={`sticky top-0 h-screen shrink-0 flex flex-col justify-between bg-[var(--noir)] text-[#F4F1EC] border-r border-white/10 transition-all duration-200 z-30 ${
+        className={`hidden lg:flex sticky top-0 h-screen shrink-0 flex-col justify-between bg-[var(--noir)] text-[#F4F1EC] border-r border-white/10 transition-all duration-200 z-30 ${
           collapsed ? 'w-[76px] px-2.5 py-4' : 'w-[258px] px-3.5 py-4'
         }`}
       >
@@ -260,33 +263,153 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         </div>
       </aside>
 
+      {/* Drawer Mobile */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs lg:hidden flex"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <aside
+            className="w-[272px] h-full bg-[var(--noir)] text-[#F4F1EC] p-4 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRoute('visao-geral');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex items-center gap-2.5 text-left"
+                >
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-white"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                  >
+                    <PartyPopper className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-extrabold text-[15px] leading-tight truncate">RCS Festa Flow</div>
+                    <div className="text-[11px] text-white/60 truncate">{rules.workspaceName}</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10"
+                  aria-label="Fechar menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-1" aria-label="Menu mobile">
+                {navItems.map((item) => {
+                  const active = route === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setRoute(item.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-semibold transition-all ${
+                        active ? 'bg-white text-[#161413]' : 'text-white/75 hover:text-white hover:bg-white/8'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className={active ? 'text-[var(--accent)]' : 'text-white/70'}>{item.icon}</span>
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      {item.badge !== undefined && (
+                        <span
+                          className={`mono text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                            active ? 'bg-[#161413]/10 text-[#161413]' : 'bg-white/12 text-white/90'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="flex flex-col gap-1 pt-3 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setRoute('guia');
+                  setMobileMenuOpen(false);
+                }}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-semibold transition ${
+                  route === 'guia' ? 'bg-white text-[#161413]' : 'text-white/75 hover:text-white hover:bg-white/8'
+                }`}
+              >
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>Guia de Uso</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRoute('configuracoes');
+                  setMobileMenuOpen(false);
+                }}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-semibold transition ${
+                  route === 'configuracoes'
+                    ? 'bg-white text-[#161413]'
+                    : 'text-white/75 hover:text-white hover:bg-white/8'
+                }`}
+              >
+                <Settings className="w-4 h-4 shrink-0" />
+                <span>Configurações</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Topbar */}
-        <header className="sticky top-0 z-20 px-6 py-4 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-extrabold tracking-tight truncate">{meta.title}</h1>
-              <span
-                className="text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider"
-                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-              >
-                {rules.mode === 'demo' ? 'Modo Demo' : 'Workspace Real'}
-              </span>
+        <header className="sticky top-0 z-20 px-4 py-3 sm:px-6 sm:py-4 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex items-center gap-2.5 flex-1">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-[var(--text)] shrink-0"
+              aria-label="Abrir menu"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h1 className="text-base sm:text-xl font-extrabold tracking-tight truncate">{meta.title}</h1>
+                <span
+                  className="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0"
+                  style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                >
+                  {rules.mode === 'demo' ? 'Modo Demo' : 'Workspace Real'}
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-[var(--muted)] truncate mt-0.5">{meta.subtitle}</p>
             </div>
-            <p className="text-xs text-[var(--muted)] truncate mt-0.5">{meta.subtitle}</p>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Busca Global ⌘K */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] hover:border-[var(--line-2)] text-xs font-semibold text-[var(--muted)] transition shadow-xs"
+              className="flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] hover:border-[var(--line-2)] text-xs font-semibold text-[var(--muted)] transition shadow-xs"
+              aria-label="Buscar no CRM"
             >
               <Search className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Buscar no CRM...</span>
-              <kbd className="mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card-2)] border border-[var(--line)]">
+              <kbd className="hidden sm:inline-block mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--card-2)] border border-[var(--line)]">
                 ⌘K
               </kbd>
             </button>
@@ -387,8 +510,46 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-6 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 pb-24 sm:p-6 lg:pb-6 max-w-[1440px] w-full mx-auto">{children}</main>
       </div>
+
+      {/* Barra Flutuante Mobile */}
+      <nav
+        aria-label="Navegação rápida mobile"
+        className="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-[var(--noir)]/95 backdrop-blur-md text-white rounded-2xl border border-white/12 shadow-2xl px-2 py-1.5 flex items-center justify-around"
+      >
+        {(
+          [
+            { id: 'visao-geral', label: 'Visão', icon: <LayoutDashboard className="w-4 h-4" /> },
+            { id: 'orcamentos', label: 'Orçar', icon: <FileSpreadsheet className="w-4 h-4" /> },
+            { id: 'contratos-pix', label: 'PIX', icon: <QrCode className="w-4 h-4" /> },
+            { id: 'disparos', label: 'Whats', icon: <MessageSquareMore className="w-4 h-4" /> },
+          ] as { id: NavRoute; label: string; icon: React.ReactNode }[]
+        ).map((item) => {
+          const active = route === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setRoute(item.id)}
+              className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold transition ${
+                active ? 'bg-white text-[#161413]' : 'text-white/75'
+              }`}
+            >
+              <span className={active ? 'text-[var(--accent)]' : ''}>{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-bold text-white/75"
+        >
+          <Menu className="w-4 h-4" />
+          <span>Menu</span>
+        </button>
+      </nav>
 
       {/* Modal Busca Global ⌘K */}
       {searchOpen && (
@@ -547,7 +708,7 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
       )}
 
       {/* Toasts */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm">
+      <div className="fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 flex flex-col gap-2 max-w-sm">
         {toasts.map((t) => (
           <div
             key={t.id}

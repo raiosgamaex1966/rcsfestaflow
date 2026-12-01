@@ -125,9 +125,11 @@ export const FluxoIaPage: React.FC = () => {
           >
             <Bot className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="text-sm font-extrabold">Agente IA OpenAI · Webhook Evolution API</div>
-            <div className="mono text-[11px] text-[var(--muted)] truncate max-w-md">{evolution.webhookUrl}</div>
+            <div className="mono text-[11px] text-[var(--muted)] break-all sm:truncate sm:max-w-md">
+              {evolution.webhookUrl}
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2">
